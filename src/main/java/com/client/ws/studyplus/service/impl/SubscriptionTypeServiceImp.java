@@ -1,5 +1,6 @@
 package com.client.ws.studyplus.service.impl;
 
+import com.client.ws.studyplus.exceptions.NotFoundException;
 import com.client.ws.studyplus.model.SubscriptionType;
 import com.client.ws.studyplus.repository.SubscriptionTypeRepository;
 import com.client.ws.studyplus.service.SubscriptionTypeService;
@@ -23,7 +24,7 @@ public class SubscriptionTypeServiceImp implements SubscriptionTypeService {
     public SubscriptionType findById(Long id) {
         Optional<SubscriptionType> optionalSubscriptionType = subscriptionTypeRepository.findById(id);
         if(optionalSubscriptionType.isEmpty()){
-            return null;
+            throw new NotFoundException("SubscriptionType nao encontrado");
         }
         return optionalSubscriptionType.get();
     }
