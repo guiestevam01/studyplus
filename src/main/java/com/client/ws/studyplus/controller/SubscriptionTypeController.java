@@ -7,10 +7,7 @@ import com.client.ws.studyplus.repository.SubscriptionTypeRepository;
 import com.client.ws.studyplus.service.SubscriptionTypeService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 import java.util.Objects;
@@ -31,11 +28,12 @@ public class SubscriptionTypeController  {
     }
     @GetMapping("/{id}")
     public ResponseEntity<SubscriptionType> findById(@PathVariable Long id){
-        try{
-            return ResponseEntity.status(HttpStatus.OK).body(subscriptionTypeService.findById(id));
-        }catch (NotFoundException n){
-            return ResponseEntity.status(HttpStatus.NOT_FOUND).body(null);
-        }
+        return ResponseEntity.status(HttpStatus.OK).body(subscriptionTypeService.findById(id));
+    }
 
+    @ExceptionHandler(NotFoundException.class)
+    public ResponseEntity<String> notFoundException(NotFoundException n ){
+        String errorMessage = n.getMessage();
+        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(errorMessage);
     }
 }
