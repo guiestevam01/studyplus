@@ -1,5 +1,6 @@
 package com.client.ws.studyplus.controller;
 
+import com.client.ws.studyplus.exceptions.NotFoundException;
 import com.client.ws.studyplus.model.SubscriptionType;
 import com.client.ws.studyplus.repository.SubscriptionTypeRepository;
 
@@ -30,11 +31,11 @@ public class SubscriptionTypeController  {
     }
     @GetMapping("/{id}")
     public ResponseEntity<SubscriptionType> findById(@PathVariable Long id){
-        SubscriptionType subscriptionType = subscriptionTypeService.findById(id);
-        if (Objects.nonNull(subscriptionType)){
-            return ResponseEntity.status(HttpStatus.OK).body(subscriptionType);
+        try{
+            return ResponseEntity.status(HttpStatus.OK).body(subscriptionTypeService.findById(id));
+        }catch (NotFoundException n){
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).body(null);
         }
-        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(null);
 
     }
 }
